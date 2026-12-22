@@ -36,7 +36,6 @@
     "automd": "^0.4.3",
     "changelogen": "^0.6.2",
     "cookie-es": "^3.1.1",
-    "eslint-config-unjs": "^0.6.2",
     "happy-dom": "^21.0.4",
     "obuild": "^0.4.46",
     "oxfmt": "^0.83.0",
@@ -47,5 +46,5 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.22.0"
+  "packageManager": "pnpm@12.30.1"
 }
