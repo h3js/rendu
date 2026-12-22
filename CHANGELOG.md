@@ -1,5 +1,69 @@
 # Changelog
 
+## v0.1.2
+
+[compare changes](https://github.com/h3js/rendu/compare/v0.1.1...v0.1.2)
+
+### 🚀 Enhancements
+
+- Add `compileTemplateToModule` with tree-shakable render context ([d3d7e3e](https://github.com/h3js/rendu/commit/d3d7e3e))
+- Out-of-order streaming with defer() ([#7](https://github.com/h3js/rendu/pull/7))
+- **compiler:** Rewrite static imports in template code to awaited dynamic imports ([e033342](https://github.com/h3js/rendu/commit/e033342))
+
+### 🔥 Performance
+
+- **compiler:** Only inline runtime helpers when used ([f4b1026](https://github.com/h3js/rendu/commit/f4b1026))
+- **runtime:** Flush defer() patches in linear time instead of re-racing all pending entries per patch ([51e1fc2](https://github.com/h3js/rendu/commit/51e1fc2))
+
+### 🩹 Fixes
+
+- **runtime:** Handle early rejections of echoed and text-deferred promises ([c9781de](https://github.com/h3js/rendu/commit/c9781de))
+- **runtime:** Return a marker from text-mode defer() so string concatenation and nesting work ([b3990bd](https://github.com/h3js/rendu/commit/b3990bd))
+- **compiler:** Terminate statements between tags when preserveLines is off ([6e9eed3](https://github.com/h3js/rendu/commit/6e9eed3))
+- **module:** Let template declarations shadow context keys, support default imports and reject reserved names ([85b7c0d](https://github.com/h3js/rendu/commit/85b7c0d))
+- **parser:** Accept loose </script> closing tags and reject unclosed <script server> blocks ([85aaaba](https://github.com/h3js/rendu/commit/85aaaba))
+- **cli:** Log template errors that happen after the response body starts streaming ([76a6d1a](https://github.com/h3js/rendu/commit/76a6d1a))
+- **render:** Explain late setCookie()/redirect() calls in streaming mode without blaming defer() ([b7d526f](https://github.com/h3js/rendu/commit/b7d526f))
+- **parser:** Scan curly tags lexically (nested braces, strings, line comments) in linear time ([223cc16](https://github.com/h3js/rendu/commit/223cc16))
+- **runtime:** Make {{ }} escape null/undefined, functions and promises consistently ([dc3e3eb](https://github.com/h3js/rendu/commit/dc3e3eb))
+- **render:** Don't send "OK" status text with changed statuses and percent-encode redirect locations ([6fdf0dc](https://github.com/h3js/rendu/commit/6fdf0dc))
+- **render:** Apply setCookie()/redirect()/$RESPONSE headers to Responses returned by templates ([029c3ee](https://github.com/h3js/rendu/commit/029c3ee))
+- **runtime:** Keep defer() patches framed when <noscript> or raw text inside <select> may be parsed either way ([547d766](https://github.com/h3js/rendu/commit/547d766))
+- **runtime:** Fail only the affected defer() patch when a racing deferred body is already locked ([7af6ad4](https://github.com/h3js/rendu/commit/7af6ad4))
+- **runtime:** Cancel unread stream/Response chunks and deferred bodies when the output is cancelled or the render fails ([b278ce1](https://github.com/h3js/rendu/commit/b278ce1))
+- **compiler:** Validate contextKeys and write output via __echo__ so context values cannot hijack it ([dbe7073](https://github.com/h3js/rendu/commit/dbe7073))
+- **runtime:** Decode text-mode bytes with one streaming TextDecoder in output order, like streaming mode ([0de50c1](https://github.com/h3js/rendu/commit/0de50c1))
+- **runtime:** Write any typed array, DataView or ArrayBuffer as Uint8Array bytes in streaming mode, like text mode ([cfde3f4](https://github.com/h3js/rendu/commit/cfde3f4))
+- **runtime:** Emit no defer() patch for a stream that fails with only a partial multibyte character ([c18e29e](https://github.com/h3js/rendu/commit/c18e29e))
+- **compiler:** Keep preserveLines template lines aligned with stack traces and enable it in the CLI ([ad49b1b](https://github.com/h3js/rendu/commit/ad49b1b))
+- **parser:** Make hasTemplateSyntax agree with parseTemplate for uppercase <?JS and empty curly tags ([f438c93](https://github.com/h3js/rendu/commit/f438c93))
+- **render:** Make $COOKIES convert to a string and inspect like a plain object ([86ca727](https://github.com/h3js/rendu/commit/86ca727))
+- **types:** Export RenderContextProvider type from the package entry ([78c0abf](https://github.com/h3js/rendu/commit/78c0abf))
+- **module:** Ignore helper names in comments when detecting used context helpers ([542d831](https://github.com/h3js/rendu/commit/542d831))
+- **parser:** Parse unclosed <? tags and <script server> openers in linear time ([7c87081](https://github.com/h3js/rendu/commit/7c87081))
+- **runtime:** Keep deferred patches closed around <col>-first content, <svg>/<math> templates, raw text and CDATA ([81cf17a](https://github.com/h3js/rendu/commit/81cf17a))
+
+### 💅 Refactors
+
+- **parser:** Simplify curly tag scanning to braces, strings and line comments ([66df4c7](https://github.com/h3js/rendu/commit/66df4c7))
+- **runtime:** Simplify htmlspecialchars to null/undefined, promise and String() escaping ([b462317](https://github.com/h3js/rendu/commit/b462317))
+- **runtime:** Only release unread upstream bodies when the output stream is cancelled, not on render failure ([d676506](https://github.com/h3js/rendu/commit/d676506))
+- **runtime:** Flush defer() patches from a settle-order queue instead of an add-order heap ([03406c7](https://github.com/h3js/rendu/commit/03406c7))
+- **runtime:** Shrink byte normalization and let TextDecoder take ArrayBuffer/views directly in text mode ([11c83b6](https://github.com/h3js/rendu/commit/11c83b6))
+- **render:** Shrink $COOKIES proxy to a plain hook target with symbol-only get forwarding ([3030b2a](https://github.com/h3js/rendu/commit/3030b2a))
+- **parser:** Restore regex-based <script server> opener instead of memoized attribute scanner ([5f20b0a](https://github.com/h3js/rendu/commit/5f20b0a))
+
+### 🏡 Chore
+
+- Update release script ([4aa7686](https://github.com/h3js/rendu/commit/4aa7686))
+- Update dependencies ([13cdc1a](https://github.com/h3js/rendu/commit/13cdc1a))
+- Remove unused eslint-config-unjs and update pnpm to v12 ([d0c0b4a](https://github.com/h3js/rendu/commit/d0c0b4a))
+
+### ❤️ Contributors
+
+- Pooya Parsa ([@pi0](https://github.com/pi0))
+- Pi0x <x@pi0.io>
+
 ## v0.1.1
 
 [compare changes](https://github.com/h3js/rendu/compare/v0.1.0...v0.1.1)
