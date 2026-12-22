@@ -31,7 +31,7 @@
 - **runtime:** Keep defer() patches framed when <noscript> or raw text inside <select> may be parsed either way ([547d766](https://github.com/h3js/rendu/commit/547d766))
 - **runtime:** Fail only the affected defer() patch when a racing deferred body is already locked ([7af6ad4](https://github.com/h3js/rendu/commit/7af6ad4))
 - **runtime:** Cancel unread stream/Response chunks and deferred bodies when the output is cancelled or the render fails ([b278ce1](https://github.com/h3js/rendu/commit/b278ce1))
-- **compiler:** Validate contextKeys and write output via __echo__ so context values cannot hijack it ([dbe7073](https://github.com/h3js/rendu/commit/dbe7073))
+- **compiler:** Validate contextKeys and write output via **echo** so context values cannot hijack it ([dbe7073](https://github.com/h3js/rendu/commit/dbe7073))
 - **runtime:** Decode text-mode bytes with one streaming TextDecoder in output order, like streaming mode ([0de50c1](https://github.com/h3js/rendu/commit/0de50c1))
 - **runtime:** Write any typed array, DataView or ArrayBuffer as Uint8Array bytes in streaming mode, like text mode ([cfde3f4](https://github.com/h3js/rendu/commit/cfde3f4))
 - **runtime:** Emit no defer() patch for a stream that fails with only a partial multibyte character ([c18e29e](https://github.com/h3js/rendu/commit/c18e29e))
