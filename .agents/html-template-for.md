@@ -57,7 +57,9 @@ Markers are real `ProcessingInstruction` nodes. Two forms:
 ```html
 <?marker name="x">
 <!-- a point; replaced by the patch -->
-<?start name="x"> …placeholder… <?end>
+<?start name="x">
+…placeholder…
+<?end>
 <!-- a range; contents replaced by the patch -->
 ```
 

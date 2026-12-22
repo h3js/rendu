@@ -28,24 +28,24 @@
     "test:types": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "srvx": "^1.0.1"
+    "srvx": "^1.0.11"
   },
   "devDependencies": {
-    "@types/node": "^26.4.1",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "automd": "^0.4.3",
     "changelogen": "^0.6.2",
     "cookie-es": "^3.1.1",
     "eslint-config-unjs": "^0.6.2",
-    "happy-dom": "^20.12.2",
-    "obuild": "^0.4.39",
-    "oxfmt": "^0.66.0",
-    "oxlint": "^1.81.0",
-    "parse5": "^8.0.1",
+    "happy-dom": "^21.0.4",
+    "obuild": "^0.4.46",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "parse5": "^8.1.1",
     "rendu": "link:*",
-    "rolldown": "^1.2.6",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.11"
+    "rolldown": "^1.5.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.22.0"
 }

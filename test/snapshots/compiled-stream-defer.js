@@ -73,11 +73,8 @@ async function anonymous(__context__) {
           o = e;
           for (let e of n) await a(e);
         }
-        if ((e(o) && !n.cancelled && (o = await o), n.cancelled)) {
-          i(o, n.reason);
-          return;
-        }
-        if ((o instanceof Response && (o = o.body), o != null)) {
+        if ((e(o) && !n.cancelled && (o = await o), n.cancelled)) i(o, n.reason);
+        else if ((o instanceof Response && (o = o.body), o != null)) {
           if (o instanceof ReadableStream) {
             let e = o.getReader();
             n.activeReader = e;
@@ -128,8 +125,9 @@ async function anonymous(__context__) {
               _ = (h >= 65 && h <= 90) || (h >= 97 && h <= 122);
             switch (t) {
               case `data`:
-                ((e = i.indexOf(`<`, e)),
-                  e < 0 ? (e = i.length) : ((t = `lt`), (n = e), (a = ``), (s = !1)));
+                (e = i.indexOf(`<`, e)) < 0
+                  ? (e = i.length)
+                  : ((t = `lt`), (n = e), (a = ``), (s = !1));
                 break;
               case `lt`:
                 (m === `/`
@@ -164,7 +162,7 @@ async function anonymous(__context__) {
                 break;
               case `dq`:
               case `sq`:
-                ((e = i.indexOf(t === `dq` ? `"` : `'`, e)), e < 0 ? (e = i.length) : (t = `attr`));
+                (e = i.indexOf(t === `dq` ? `"` : `'`, e)) < 0 ? (e = i.length) : (t = `attr`);
                 break;
               case `uq`:
                 m === `>` ? f() : g && (t = `attr`);
@@ -174,7 +172,7 @@ async function anonymous(__context__) {
                 m === `-` ? (t = t === `md` ? `mdd` : `cs`) : ((t = `bogus`), e--);
                 break;
               case `bogus`:
-                ((e = i.indexOf(`>`, e)), e < 0 ? (e = i.length) : (t = `data`));
+                (e = i.indexOf(`>`, e)) < 0 ? (e = i.length) : (t = `data`);
                 break;
               case `cs`:
               case `csd`:
@@ -185,7 +183,7 @@ async function anonymous(__context__) {
                     : ((t = `c`), e--);
                 break;
               case `c`:
-                ((e = i.indexOf(`-`, e)), e < 0 ? (e = i.length) : (t = `ced`));
+                (e = i.indexOf(`-`, e)) < 0 ? (e = i.length) : (t = `ced`);
                 break;
               case `ced`:
                 m === `-` ? (t = `ce`) : ((t = `c`), e--);
@@ -202,7 +200,9 @@ async function anonymous(__context__) {
                 break;
               case `raw`:
                 l === 0
-                  ? ((e = i.indexOf(`<`, e)), e < 0 ? (e = i.length) : (t = `rlt`))
+                  ? (e = i.indexOf(`<`, e)) < 0
+                    ? (e = i.length)
+                    : (t = `rlt`)
                   : m === `<`
                     ? ((t = `rlt`), (u = 0))
                     : m === `-`
@@ -291,7 +291,7 @@ async function anonymous(__context__) {
         },
       };
     }
-    function l(e, t, o) {
+    return function (e, t, o) {
       let l = new TextEncoder(),
         u = new TextDecoder(),
         d = new Set(),
@@ -311,7 +311,7 @@ async function anonymous(__context__) {
                 b ||
                   ((b = !0),
                   x(
-                    "<script>window.__renduPatch=typeof HTMLTemplateElement<`u`&&`htmlFor`in HTMLTemplateElement.prototype?function(){}:function(){let e=document.currentScript,t=e&&e.previousElementSibling;if(!(!t||t.tagName!==`TEMPLATE`||!t.hasAttribute(`for`)))try{let e=t.getAttribute(`for`);if(!e)return;let n=e=>e.target?`?`+e.target+` `+e.data:e.data,r=document.createTreeWalker(document,192),i=null,a=null;for(let t=r.nextNode();t;t=r.nextNode()){let r=/^\\?(marker|start)\\s+name=[\"']?([^\"'\\s?>]+)/.exec(n(t));if(r&&r[2]===e){i=t,r[1]===`marker`&&(a=t);break}}if(!i)return;if(a!==i)for(let e=i.nextSibling,t=0;e;e=e.nextSibling){if(e.nodeType!==7&&e.nodeType!==8)continue;let r=n(e);if(/^\\?start\\b/.test(r))t++;else if(/^\\?end\\b/.test(r)){if(t===0){a=e;break}t--}}let o=i.parentNode;if(!o)return;if(a!==i)for(let e=i.nextSibling,t;e&&e!==a;e=t)t=e.nextSibling,o.removeChild(e);o.insertBefore(t.content,a),a&&a!==i&&o.removeChild(a),o.removeChild(i)}finally{t.remove()}};<\/script>",
+                    "<script>window.__renduPatch=typeof HTMLTemplateElement<`u`&&`htmlFor`in HTMLTemplateElement.prototype?function(){}:function(){let e=document.currentScript,t=e&&e.previousElementSibling;if(t&&t.tagName===`TEMPLATE`&&t.hasAttribute(`for`))try{let e=t.getAttribute(`for`);if(!e)return;let n=e=>e.target?`?`+e.target+` `+e.data:e.data,r=document.createTreeWalker(document,192),i=null,a=null;for(let t=r.nextNode();t;t=r.nextNode()){let r=/^\\?(marker|start)\\s+name=[\"']?([^\"'\\s?>]+)/.exec(n(t));if(r&&r[2]===e){i=t,r[1]===`marker`&&(a=t);break}}if(!i)return;if(a!==i)for(let e=i.nextSibling,t=0;e;e=e.nextSibling){if(e.nodeType!==7&&e.nodeType!==8)continue;let r=n(e);if(/^\\?start\\b/.test(r))t++;else if(/^\\?end\\b/.test(r)){if(t===0){a=e;break}t--}}let o=i.parentNode;if(!o)return;if(a!==i)for(let e=i.nextSibling,t;e&&e!==a;e=t)t=e.nextSibling,o.removeChild(e);o.insertBefore(t.content,a),a&&a!==i&&o.removeChild(a),o.removeChild(i)}finally{t.remove()}};<\/script>",
                   )),
                 x(`<template for="` + v + `">`));
             },
@@ -423,8 +423,7 @@ async function anonymous(__context__) {
           return r?.cancel(n);
         },
       });
-    }
-    return l;
+    };
   })();
   __sink__ = void 0;
   return concatStreams(__chunks__, __deferred__, __deferId__);

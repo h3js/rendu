@@ -24,9 +24,11 @@
             redirect($URL.pathname);
           }
         </script>
-        <? if ($COOKIES["user"]) { ?> Welcome back!
+        <? if ($COOKIES["user"]) { ?>
+        Welcome back!
         <a href="?logout" class="btn btn-sm btn-outline-danger ms-2">Logout</a>
-        <? } else { ?> Hello, Guest!
+        <? } else { ?>
+        Hello, Guest!
         <a href="?login" class="btn btn-sm btn-outline-primary ms-2">Login</a>
         <? } ?>
       </div>

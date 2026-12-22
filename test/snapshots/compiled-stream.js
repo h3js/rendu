@@ -53,11 +53,8 @@ async function anonymous(__context__) {
           o = e;
           for (let e of n) await a(e);
         }
-        if ((e(o) && !n.cancelled && (o = await o), n.cancelled)) {
-          r(o, n.reason);
-          return;
-        }
-        if ((o instanceof Response && (o = o.body), o != null)) {
+        if ((e(o) && !n.cancelled && (o = await o), n.cancelled)) r(o, n.reason);
+        else if ((o instanceof Response && (o = o.body), o != null)) {
           if (o instanceof ReadableStream) {
             let e = o.getReader();
             n.activeReader = e;
@@ -76,7 +73,7 @@ async function anonymous(__context__) {
       };
       return a;
     }
-    function a(e) {
+    return function (e) {
       let t = new TextEncoder(),
         a = { cancelled: !1, activeReader: void 0 };
       return new ReadableStream({
@@ -98,8 +95,7 @@ async function anonymous(__context__) {
           return n?.cancel(t);
         },
       });
-    }
-    return a;
+    };
   })();
   __sink__ = void 0;
   return concatStreams(__chunks__);

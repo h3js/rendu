@@ -19,6 +19,8 @@
     `<ul class="list-group list-group-flush placeholder-glow">${"<li class='list-group-item'><span class='placeholder col-8'></span></li>".repeat(
       rows,
     )}</ul>`;
+
+  const statsPlaceholder = `<span class="placeholder col-3"></span>`;
 </script>
 <!doctype html>
 <html lang="en">
@@ -47,7 +49,7 @@
       <div class="card mb-3">
         <div class="card-header">Stats <small class="text-muted">(0.6s)</small></div>
         <div class="card-body">
-          <?= defer(quickStats(), '<span class="placeholder col-3"></span>') ?>
+          <?= defer(quickStats(), statsPlaceholder) ?>
         </div>
       </div>
 

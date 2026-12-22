@@ -1,24 +1,24 @@
 <script server>
   const start = performance.now();
-  $RESPONSE.headers.set('x-Powered-By', 'rendu');
+  $RESPONSE.headers.set("x-Powered-By", "rendu");
   $GLOBALS.todos = $GLOBALS.todos || [];
-  if ($METHOD === 'POST') {
+  if ($METHOD === "POST") {
     const formData = await $REQUEST.formData();
-    const action = formData.get('_action');
-    if (action === 'create') {
-      const text = formData.get('text')?.toString().trim();
+    const action = formData.get("_action");
+    if (action === "create") {
+      const text = formData.get("text")?.toString().trim();
       if (text) {
         $GLOBALS.todos.push({ id: crypto.randomUUID(), text: text, done: false });
       }
-    } else if (action === 'toggle') {
-      const id = formData.get('id')?.toString().trim();
-      const done = formData.get('done') === '1';
+    } else if (action === "toggle") {
+      const id = formData.get("id")?.toString().trim();
+      const done = formData.get("done") === "1";
       const todo = $GLOBALS.todos.find((t) => t.id === id);
       if (todo) {
         todo.done = !todo.done;
       }
-    } else if (action === 'delete') {
-      const id = formData.get('id')?.toString().trim();
+    } else if (action === "delete") {
+      const id = formData.get("id")?.toString().trim();
       $GLOBALS.todos = $GLOBALS.todos.filter((t) => t.id !== id);
     }
 
@@ -61,7 +61,8 @@
       <ul class="list-group mb-3">
         <? if ($GLOBALS.todos.length === 0) { ?>
         <li class="list-group-item text-muted text-center">No tasks yet.</li>
-        <? } ?> <? for (const t of $GLOBALS.todos) { ?>
+        <? } ?>
+        <? for (const t of $GLOBALS.todos) { ?>
         <li class="list-group-item d-flex align-items-center justify-content-between">
           <div class="me-2 flex-grow-1">
             <span class="{{ t.done ? 'text-decoration-line-through text-muted' : '' }}">

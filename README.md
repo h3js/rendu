@@ -187,7 +187,8 @@ Use `<? ... ?>` for JavaScript control flow:
 ```html
 <? if (items.length === 0) { ?>
 <p>No items found.</p>
-<? } ?> <? for (const item of items) { ?>
+<? } ?>
+<? for (const item of items) { ?>
 <li>{{ item.name }}</li>
 <? } ?>
 ```
@@ -302,7 +303,10 @@ Use `setCookie()` function to set cookies in the response:
 Access cookies from the request using `$COOKIES`:
 
 ```html
-<div>Welcome, <?= $COOKIES["user"] || "Guest" ?>!</div>
+<div>
+  Welcome,
+  <?= $COOKIES["user"] || "Guest" ?>!
+</div>
 ```
 
 ### Response Control
